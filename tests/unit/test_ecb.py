@@ -1,4 +1,4 @@
-"""Unit tests for AES-128 ECB + PKCS#7 implementation."""
+"""Unit test for AES-128 ECB + PKCS#7 implementation."""
 
 import os
 import sys

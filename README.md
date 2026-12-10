@@ -212,7 +212,7 @@ C = E(Ke, P),   T = HMAC(Km, nonce ‖ C ‖ AAD),   output = nonce ‖ C ‖ T
 
 ## Проверка совместимости с OpenSSL (legacy-режимы)
 
-Автотесты (`tests/test_openssl.py`) проверяют ECB, CBC, CFB, OFB, CTR в обе стороны:
+Автотесты (`tests/integration/test_openssl.py`) проверяют ECB, CBC, CFB, OFB, CTR в обе стороны:
 1. CryptoCore → OpenSSL: шифруем нашим, расшифровываем OpenSSL.
 2. OpenSSL → CryptoCore: наоборот.
 3. Побайтовое совпадение шифртекста.
@@ -243,23 +243,23 @@ openssl enc -aes-128-cbc -d -K 000102030405060708090a0b0c0d0e0f -iv $iv -in ct_o
 - `ctr` → `-aes-128-ctr`
 - `ecb` → `-aes-128-ecb` (без IV)
 
-> `openssl enc` **не поддерживает GCM**; совместимость GCM проверяется через NIST-векторы в `tests/test_gcm.py`.
+> `openssl enc` **не поддерживает GCM**; совместимость GCM проверяется через NIST-векторы в `tests/unit/test_gcm.py`.
 
 ## Тесты
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s test -v
 ```
 
 Состав:
-- `tests/test_ecb.py` — ECB, PKCS#7, NIST-вектор.
-- `tests/test_modes.py` — CBC, CFB, OFB, CTR, round-trip.
-- `tests/test_openssl.py` — совместимость legacy-режимов с OpenSSL.
-- `tests/test_hash.py` — SHA-256 / SHA3-256: NIST, hashlib, потоковость.
-- `tests/test_hmac.py` — RFC 4231, verify, tamper, длины ключей.
-- `tests/test_gcm.py` — NIST SP 800-38D (Test Cases 1–4), round-trip, tamper, nonce uniqueness.
-- `tests/test_etm.py` — Encrypt-then-MAC round-trip и tamper.
-- `tests/test_cli_dgst.py`, `tests/test_cli_gcm.py`, `tests/test_cli_keygen.py` — CLI.
+- `tests/unit/test_ecb.py` — ECB, PKCS#7, NIST-вектор.
+- `tests/unit/test_modes.py` — CBC, CFB, OFB, CTR, round-trip.
+- `tests/integration/test_openssl.py` — совместимость legacy-режимов с OpenSSL.
+- `tests/unit/test_hash.py` — SHA-256 / SHA3-256: NIST, hashlib, потоковость.
+- `tests/unit/test_hmac.py` — RFC 4231, verify, tamper, длины ключей.
+- `tests/unit/test_gcm.py` — NIST SP 800-38D (Test Cases 1–4), round-trip, tamper, nonce uniqueness.
+- `tests/unit/test_etm.py` — Encrypt-then-MAC round-trip и tamper.
+- `tests/integration/test_cli_dgst.py`, `tests/integration/test_cli_gcm.py`, `tests/integration/test_cli_keygen.py` — CLI.
 
 ## Обработка ошибок
 
@@ -349,7 +349,7 @@ auth_key = derive_key(master, "authentication", 32)
 ### Тесты
 
 ```bash
-python -m unittest tests.test_pbkdf2 tests.test_cli_derive -v
+python -m unittest test.test_pbkdf2 test.test_cli_derive -v
 ```
 
 Покрытие:

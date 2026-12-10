@@ -13,7 +13,7 @@ from cryptocore.hash_io import hash_file
 
 
 class TestSHA256NISTVectors(unittest.TestCase):
-    """NIST FIPS 180-4 known-answer tests (TEST-1)."""
+    """NIST FIPS 180-4 known-answer test (TEST-1)."""
 
     def test_empty(self):
         # TEST-2
@@ -44,7 +44,7 @@ class TestSHA256NISTVectors(unittest.TestCase):
 
 
 class TestSHA3_256NISTVectors(unittest.TestCase):
-    """NIST FIPS 202 known-answer tests (TEST-1)."""
+    """NIST FIPS 202 known-answer test (TEST-1)."""
 
     def test_empty(self):
         self.assertEqual(

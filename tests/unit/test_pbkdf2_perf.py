@@ -1,8 +1,8 @@
-"""Heavy PBKDF2 tests: RFC vectors with 4096 iterations and timing (TEST-8).
+"""Heavy PBKDF2 test: RFC vectors with 4096 iterations and timing (TEST-8).
 
 Skipped by default. To run:
-    $env:RUN_PERF = "1"; python -m unittest tests.test_pbkdf2_perf -v   # PowerShell
-    RUN_PERF=1 python -m unittest tests.test_pbkdf2_perf -v              # bash
+    $env:RUN_PERF = "1"; python -m unittest test.test_pbkdf2_perf -v   # PowerShell
+    RUN_PERF=1 python -m unittest test.test_pbkdf2_perf -v              # bash
 """
 
 import os
@@ -14,7 +14,7 @@ from cryptocore.kdf import pbkdf2_hmac_sha256
 RUN_PERF = os.environ.get("RUN_PERF") == "1"
 
 
-@unittest.skipUnless(RUN_PERF, "set RUN_PERF=1 to run heavy PBKDF2 tests")
+@unittest.skipUnless(RUN_PERF, "set RUN_PERF=1 to run heavy PBKDF2 test")
 class TestPBKDF2HeavyVectors(unittest.TestCase):
     def _check(self, password, salt, iterations, dklen, expected_hex):
         result = pbkdf2_hmac_sha256(password, salt, iterations, dklen)
@@ -37,7 +37,7 @@ class TestPBKDF2HeavyVectors(unittest.TestCase):
         )
 
 
-@unittest.skipUnless(RUN_PERF, "set RUN_PERF=1 to run timing tests")
+@unittest.skipUnless(RUN_PERF, "set RUN_PERF=1 to run timing test")
 class TestPBKDF2Performance(unittest.TestCase):
     """TEST-8: measure PBKDF2 time for 10k / 100k / 1M iterations."""
 

@@ -1,4 +1,4 @@
-"""CLI tests for --mode gcm (CLI-1..5, IO-1..3, TEST-2..4)."""
+"""CLI test for --mode gcm (CLI-1..5, IO-1..3, TEST-2..4)."""
 
 import subprocess
 import sys

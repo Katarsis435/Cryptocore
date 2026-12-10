@@ -1,4 +1,4 @@
-"""CLI tests for the `derive` subcommand."""
+"""CLI test for the `derive` subcommand."""
 
 import subprocess
 import sys

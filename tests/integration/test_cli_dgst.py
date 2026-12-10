@@ -1,4 +1,4 @@
-"""CLI tests for the `dgst` subcommand."""
+"""CLI test for the `dgst` subcommand."""
 
 import hashlib
 import subprocess
@@ -47,12 +47,12 @@ class TestDgstCLI(unittest.TestCase):
 
     def test_hmac_requires_key_arg(self):
         """CLI-2: --key is required when --hmac is used."""
-        r = self._run(["--algorithm", "sha256", "--hmac", "--input", "-"])
+        r = self._run("--algorithm", "sha256", "--hmac", "--input", "-")
         self.assertNotEqual(r.returncode, 0)
 
     def test_rejects_mode_arg(self):
         """dgst must not accept encryption-specific args like --mode."""
-        r = self._run(["--algorithm", "sha256", "--input", "-", "--mode", "cbc"])
+        r = self._run("--algorithm", "sha256", "--input", "-", "--mode", "cbc")
         self.assertNotEqual(r.returncode, 0)
 
     def test_missing_file(self):

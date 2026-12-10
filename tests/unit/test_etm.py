@@ -1,4 +1,4 @@
-"""Encrypt-then-MAC tests (AEAD-1, TEST-9)."""
+"""Encrypt-then-MAC test (AEAD-1, TEST-9)."""
 
 import os
 import unittest
