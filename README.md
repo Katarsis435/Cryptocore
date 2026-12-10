@@ -22,6 +22,16 @@ CLI-инструмент для симметричной криптографи�
 - `pycryptodome >= 3.20.0` (только AES-примитив)
 - `openssl` в PATH (для тестов совместимости)
 
+
+## Документация
+- [API Reference](docs/API.md)
+- [User Guide](docs/USERGUIDE.md)
+- [Development Guide](docs/DEVELOPMENT.md)
+- [Changelog](CHANGELOG.md)
+- [Security Policy](SECURITY.md)
+
+
+
 ## Установка
 
 ```bash
